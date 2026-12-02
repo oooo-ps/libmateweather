@@ -554,8 +554,7 @@ _weather_info_fill (WeatherInfo *info,
         info->session = soup_session_new ();
     }
 
-    metar_start_open (info);
-    iwin_start_open (info);
+    metno_start_open (info);
 
     if (prefs->radar) {
         wx_start_open (info);

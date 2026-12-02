@@ -27,6 +27,7 @@ GTK_REQUIRED=3.22.0
 LIBSOUP_REQUIRED=3.0.0
 GIO_REQUIRED=2.25.0
 LIBXML_REQUIRED=2.6.0
+JSON_GLIB_REQUIRED=1.6.0
 
 LT_PREREQ([2.2.6])
 LT_INIT([dlopen disable-static])
@@ -60,6 +61,9 @@ dnl -- check for gio (required) -----------------------------------------
 PKG_CHECK_MODULES(GIO,
 		  [gio-2.0 >= $GIO_REQUIRED])
 AC_SUBST(GIO_CFLAGS)
+
+dnl -- check for json-glib (required) -----------------------------------------
+PKG_CHECK_MODULES(JSON_GLIB, [json-glib-1.0 >= $JSON_GLIB_REQUIRED])
 
 dnl -- check for glib; redundant at this point, but sets $GLIB_MKENUMS
 AM_PATH_GLIB_2_0($GLIB_REQUIRED)

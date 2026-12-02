@@ -161,6 +161,7 @@ const gchar *	weather_conditions_string	(WeatherConditions cond);
 void		metar_start_open	(WeatherInfo *info);
 void		iwin_start_open		(WeatherInfo *info);
 void		metoffice_start_open	(WeatherInfo *info);
+void		metno_start_open	(WeatherInfo *info);
 void		bom_start_open		(WeatherInfo *info);
 void		wx_start_open		(WeatherInfo *info);
 
@@ -185,4 +186,3 @@ gboolean	calc_moon_phases	(WeatherInfo *info, time_t *phases);
 void		free_forecast_list	(WeatherInfo *info);
 
 #endif /* __WEATHER_PRIV_H_ */
-

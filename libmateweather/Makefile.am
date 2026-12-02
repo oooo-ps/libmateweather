@@ -26,7 +26,7 @@ noinst_HEADERS = weather-priv.h
 
 libmateweather_la_SOURCES = \
 	weather.c weather.h weather-priv.h \
-	weather-metar.c weather-iwin.c weather-met.c \
+	weather-metar.c weather-iwin.c weather-met.c weather-metno.c \
 	weather-bom.c weather-wx.c \
 	weather-sun.c weather-moon.c \
 	mateweather-enum-types.c \
@@ -43,6 +43,7 @@ libmateweather_la_CPPFLAGS = \
 	$(LIBXML_CFLAGS)		\
 	$(LIBSOUP_CFLAGS)		\
 	$(GIO_CFLAGS)			\
+	$(JSON_GLIB_CFLAGS)		\
 	-DG_LOG_DOMAIN=\"MateWeather\"	\
 	-DMATELOCALEDIR=\""$(datadir)/locale"\" \
 	-DMATEWEATHER_XML_LOCATION_DIR=\""$(pkgdatadir)"\"
@@ -53,6 +54,7 @@ libmateweather_la_LIBADD = \
 	$(LIBXML_LIBS)	\
 	$(LIBSOUP_LIBS)	\
 	$(GIO_LIBS) \
+	$(JSON_GLIB_LIBS) \
 	$(REGEX_LIBS)
 
 libmateweather_la_LDFLAGS = \
