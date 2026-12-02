@@ -216,7 +216,7 @@ metno_finish (GObject *source,
     if (error == NULL) {
         body = g_bytes_get_data (bytes, &length);
         //metno_log ("HTTP OK, bytes=%zu, head=%.120s", length, body ? body : "NULL");
-        //gboolean ok = metno_parse (body, length, info, &error);
+        metno_parse (body, length, info, &error);
         //metno_log ("metno_parse returned=%d, temp=%.2f", ok, info->temp);
         g_bytes_unref (bytes);
     }
