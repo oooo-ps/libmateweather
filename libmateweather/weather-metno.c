@@ -59,10 +59,12 @@ metno_set_symbol (WeatherInfo *info,
     if (symbol == NULL)
         return;
 
-    g_free (info->forecast);
-    info->forecast = g_strdup (symbol);
-
-    if (g_str_has_prefix (symbol, "clearsky")) {
+    if (strstr (symbol, "thunder") != NULL) {
+        info->sky = SKY_SCATTERED;
+        info->cond.significant = TRUE;
+        info->cond.phenomenon = PHENOMENON_RAIN;
+        info->cond.qualifier = QUALIFIER_THUNDERSTORM;
+    } else if (g_str_has_prefix (symbol, "clearsky")) {
         info->sky = SKY_CLEAR;
     } else if (g_str_has_prefix (symbol, "fair") ||
                g_str_has_prefix (symbol, "partlycloudy")) {
@@ -74,30 +76,21 @@ metno_set_symbol (WeatherInfo *info,
         info->cond.significant = TRUE;
         info->cond.phenomenon = PHENOMENON_FOG;
         info->cond.qualifier = QUALIFIER_NONE;
-    } else if (g_str_has_prefix (symbol, "rain") ||
-               g_str_has_prefix (symbol, "lightrain") ||
-               g_str_has_prefix (symbol, "heavyrain")) {
-        info->sky = SKY_SCATTERED;
-        info->cond.significant = TRUE;
-        info->cond.phenomenon = PHENOMENON_RAIN;
-        info->cond.qualifier = QUALIFIER_NONE;
-    } else if (g_str_has_prefix (symbol, "sleet")) {
+    } else if (strstr (symbol, "sleet") != NULL) {
         info->sky = SKY_SCATTERED;
         info->cond.significant = TRUE;
         info->cond.phenomenon = PHENOMENON_ICE_PELLETS;
         info->cond.qualifier = QUALIFIER_NONE;
-    } else if (g_str_has_prefix (symbol, "snow") ||
-               g_str_has_prefix (symbol, "lightsnow") ||
-               g_str_has_prefix (symbol, "heavysnow")) {
+    } else if (strstr (symbol, "snow") != NULL) {
         info->sky = SKY_SCATTERED;
         info->cond.significant = TRUE;
         info->cond.phenomenon = PHENOMENON_SNOW;
         info->cond.qualifier = QUALIFIER_NONE;
-    } else if (g_str_has_prefix (symbol, "thunder")) {
+    } else if (strstr (symbol, "rain") != NULL) {
         info->sky = SKY_SCATTERED;
         info->cond.significant = TRUE;
         info->cond.phenomenon = PHENOMENON_RAIN;
-        info->cond.qualifier = QUALIFIER_THUNDERSTORM;
+        info->cond.qualifier = QUALIFIER_NONE;
     }
 }
 
@@ -223,7 +216,7 @@ metno_finish (GObject *source,
     if (error == NULL) {
         body = g_bytes_get_data (bytes, &length);
         //metno_log ("HTTP OK, bytes=%zu, head=%.120s", length, body ? body : "NULL");
-        gboolean ok = metno_parse (body, length, info, &error);
+        //gboolean ok = metno_parse (body, length, info, &error);
         //metno_log ("metno_parse returned=%d, temp=%.2f", ok, info->temp);
         g_bytes_unref (bytes);
     }
@@ -252,7 +245,7 @@ metno_start_open (WeatherInfo *info)
     g_return_if_fail (info != NULL);
 
     loc = info->location;
-    if (loc == NULL) {
+    if (loc == NULL || !loc->latlon_valid) {
         //metno_log ("ABORT: loc is NULL");
         return;
     }
